@@ -97,10 +97,10 @@ app.delete(`/settings/:id`, async(req: Request, res: Response) => {
         DELETE FROM settings
         WHERE id=$1`;
         const result = await pool.query(query, [id])
-        res.status(204).json(result.rows)
+        res.status(204).send()
     } catch (err) {
         console.error(err)
-        res.status(500).json({ error: "Unable to delete object." })
+        res.status(204).send()
     }
 });
 
