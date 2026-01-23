@@ -19,12 +19,15 @@ function App() {
   //For creating entries
   const [showForm, setShowForm] = useState<boolean>(false);
   const [newData, setNewData] = useState<string>('');
+  //For pagination
+  const [hasMore, setHasMore] = useState(false);
 
   const fetchSettings = async () => {
     setLoading(true)
     try {
       const data = await getAllSettings(limit, offset);
-      setSettings(data)
+      setSettings(data.settings)
+      setHasMore(data.hasMore)
     } catch (err) {
       console.error('Failed to fetch settings:', err)
     } finally {
@@ -43,7 +46,11 @@ function App() {
   const handleDelete = async (id: string) => {
     if (window.confirm('Are you sure you want to delete this setting?')) {
       await deleteSettingById(id);
-      fetchSettings();
+      if (settings.length === 1 && offset > 0) {
+        setOffset(prev => Math.max(0, prev - limit))
+      } else {
+        fetchSettings();
+      }
     }
   };
   //Function to save update entries
@@ -187,7 +194,7 @@ function App() {
                   )}
                 </>
               ) : (
-                <ReactJson src={setting.json_data} />
+                <ReactJson src={setting.json_data}name={false}displayDataTypes={false} />
               )}
             </td>
 
@@ -217,7 +224,7 @@ function App() {
       <span style={{ margin: "0 20px" }}>Page {Math.floor(offset / limit) + 1}</span>
       <button
         onClick={handleNextPage}
-        disabled={settings.length < limit}
+        disabled={!hasMore}
         style={{ marginLeft: "10px" }}>Next</button>
     </div>
   </div>

@@ -42,8 +42,10 @@ app.get('/settings', async(req: Request, res: Response) => {
        FROM settings
        ORDER BY created_at DESC
        LIMIT $1 OFFSET $2;`;
-       const result = await pool.query(query, [limit, offset])
-       res.status(200).json(result.rows)
+       const result = await pool.query(query, [limit + 1, offset])
+       const hasMore = result.rows.length > limit
+       const items = result.rows.slice(0, limit)
+       res.status(200).json({ settings: items, hasMore })
    } catch (err) {
        console.error(err);
        res.status(500).json({ error: "Failed to retrieve settings objects." })
