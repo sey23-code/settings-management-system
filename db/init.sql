@@ -1,4 +1,5 @@
 CREATE TABLE IF NOT EXISTS settings (
     id UUID PRIMARY KEY,
-    json_data JSONB NOT NULL
+    json_data JSONB NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

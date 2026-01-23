@@ -6,7 +6,7 @@ import ReactJson from 'react-json-view';
 function App() {
   const [settings, setSettings] = useState<any[]>([]);
   const [loading, setLoading] = useState(true)
-  const [limit] = useState(10);
+  const [limit] = useState(5);
   const [offset, setOffset] = useState(0);
   const [jsonError, setJsonError] = useState<string | null>(null);
 
@@ -106,10 +106,10 @@ function App() {
     return <p>Loading...</p>
   }
 
-  const filterSettings = settings.filter(
-    (setting) => 
-      Object.keys(setting.json_data).length > 0
+  const sortedSettings = [...settings].sort(
+    (a,b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
   );
+  const displayedSettings = sortedSettings.slice(0, limit);
 
   return (
   <div className="App">
@@ -156,17 +156,17 @@ function App() {
           <th className="table-columns">ID</th>
           <th className="table-columns">Settings Data</th>
           <th className="table-columns">Actions</th>
+          <th className='table-columns'>Time Created</th>
         </tr>
       </thead>
 
       <tbody>
-        {filterSettings.map((setting) => (
+        {displayedSettings.map((setting) => (
           <tr key={setting.id}>
             <td className="table-cell">
               {setting.id.slice(0, 8)}
               <button onClick={() => copyToClipboard(setting.id)}>Copy</button>
             </td>
-
             <td className="table-cell">
               {editingId === setting.id ? (
                 <>
@@ -203,6 +203,9 @@ function App() {
                   <button onClick={() => handleDelete(setting.id)}>Delete</button>
                 </>
               )}
+            </td>
+            <td className='table-cell'>
+              {new Date(setting.created_at).toLocaleString()}
             </td>
           </tr>
         ))}

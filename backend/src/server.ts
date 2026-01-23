@@ -40,7 +40,7 @@ app.get('/settings', async(req: Request, res: Response) => {
        const query = `
        SELECT *
        FROM settings
-       ORDER BY id DESC
+       ORDER BY created_at DESC
        LIMIT $1 OFFSET $2;`;
        const result = await pool.query(query, [limit, offset])
        res.status(200).json(result.rows)
@@ -59,9 +59,16 @@ app.get(`/settings/:id`, async(req: Request, res: Response) => {
         FROM settings
         WHERE id=$1`;
         const result = await pool.query(query, [id])
+        if (result.rows.length === 0) {
+            return res.status(404).json({ error: "Object is not found." })
+        }
         res.status(200).json(result.rows[0])
-    } catch (err) {
+    } catch (err: any) {
         console.error(err);
+        //PostgreSQL UUID handling error
+        if (err.code === '22P02') {
+            return res.status(404).json({ error: "Object is not found." })
+        }
         res.status(500).json({ error: "Couldn't retrive setting object." })
     }
 });
