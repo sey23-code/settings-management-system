@@ -7,6 +7,9 @@ A full-stack application for managing JSON configuration settings.
 - **Database**: PostgreSQL
 - **Deployment**: Docker + Docker Compose
 
+## Prerequisites
+- Docker Desktop
+
 ## Setup Instructions
 ### 1. Clone the repository
 ```bash
@@ -16,7 +19,7 @@ cd settings-management-system
 
 ### 2. Start the application
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
 
 This will:
@@ -34,5 +37,6 @@ You should now be able to view existing settings, create new settings, update ex
 
 ## Stopping the Application
 ```bash
-docker-compose down
+docker compose down
 ```
+Simple Summary: Open Docker Desktop, run docker compose up --build, then open http://localhost:3000 in your browser.
