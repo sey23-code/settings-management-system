@@ -1,4 +1,5 @@
-jest.mock('./services/api', () => ({
+//Mocks api calls
+jest.mock('../services/api', () => ({
   getAllSettings: jest.fn(),
   createSetting: jest.fn(),
   updateSettingById: jest.fn(),
@@ -6,16 +7,13 @@ jest.mock('./services/api', () => ({
 }));
 
 import {render, screen, waitFor, fireEvent} from '@testing-library/react';
-import App from './App';
-import * as api from './services/api'
+import App from '../App';
+import * as api from '../services/api'
 import userEvent from '@testing-library/user-event';
 
-
-//Mocks api calls
-jest.mock('./services/api')
-
-describe('Settings Management System Tests', () => {
-  test('Displays All Settings', async () => {
+describe('Settings Management System Frontend Tests', () => {
+    //Test to check displaying all settings
+    test('Displays All Settings', async () => {
     (api.getAllSettings as jest.Mock).mockResolvedValue({
       settings: [
         {
@@ -29,6 +27,7 @@ describe('Settings Management System Tests', () => {
     render(<App/>);
     expect(await screen.findByText(/1s45HB8/i)).toBeInTheDocument();
   });
+  //Test to check updating settings
   test('Update a Setting', async () => {
   jest.spyOn(window, 'confirm').mockReturnValue(true);
   (api.getAllSettings as jest.Mock).mockResolvedValue({
@@ -57,14 +56,11 @@ describe('Settings Management System Tests', () => {
   await userEvent.click(
     screen.getByRole('button', { name: /Save/i })
   );
-
-  // Assert async side effect
   await waitFor(() => {
     expect(api.updateSettingById).toHaveBeenCalledWith(
       '1s45HB8',
-      { name: 'updated' }
-    );
-  });
+      { name: 'updated' });
+    });
 });
 
 });

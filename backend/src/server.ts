@@ -125,3 +125,4 @@ process.on('SIGINT', () => {
     });
 });
 setInterval(() => {}, 1000);
+export default app;

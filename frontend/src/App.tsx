@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { createSetting, getAllSettings, updateSettingById, deleteSettingById } from './services/api';
 import './App.css';
-import ReactJson from 'react-json-view';
+import JsonView from '@uiw/react-json-view';
+
 
 function App() {
   const [settings, setSettings] = useState<any[]>([]);
@@ -194,7 +195,7 @@ function App() {
                   )}
                 </>
               ) : (
-                <ReactJson src={setting.json_data}name={false}displayDataTypes={false} />
+                <JsonView value={setting.json_data}displayDataTypes={false}displayObjectSize={false}/>
               )}
             </td>
 
